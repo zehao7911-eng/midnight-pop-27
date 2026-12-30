@@ -1,0 +1,461 @@
+/* Supercell-Grade Warm Emerald, Crimson & Gold Glossy Cartoon UI — Mobile 9:16 Portrait, Zero Backdrop-Filter */
+
+:root {
+  --emerald: #0f3f34;
+  --emerald-dark: #082820;
+  --gold: #ffd452;
+  --gold-deep: #d48c1c;
+  --crimson: #e0283c;
+  --cream: #fff8e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d2420;
+  color: var(--cream);
+  font-family: "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Top HUD Bar (3 Clean Uncluttered Clusters!) */
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hearts {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.heart {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+
+.heart.full {
+  fill: #ff3a4e;
+  stroke: #fff3da;
+  stroke-width: 1.5;
+}
+
+.heart.empty {
+  fill: rgba(20, 12, 16, 0.55);
+  stroke: rgba(255, 240, 210, 0.35);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.stamina-track {
+  width: 76px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(10, 24, 20, 0.78);
+  border: 1.5px solid rgba(255, 212, 82, 0.75);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.stamina-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb224, #fff092);
+}
+
+/* Center Emerald & Gold Hairline Goal Pill */
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.goal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #165042 0%, #0a2d24 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+.badge-ico {
+  font-size: 15px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.combo-pop {
+  opacity: 0;
+  transform: scale(0.8);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff6448, #cc1f34);
+  border: 1.5px solid #fff1b8;
+  color: #fff;
+  font-size: 11px;
+  transition: opacity 0.14s ease, transform 0.16s ease;
+}
+
+.combo-pop.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Right Glossy Circular Buttons */
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.glossy-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: linear-gradient(180deg, #1b5c4c 0%, #0b3026 100%);
+  color: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.25);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.glossy-btn:active {
+  transform: scale(0.90);
+}
+
+.glossy-btn.muted {
+  opacity: 0.48;
+}
+
+.glossy-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Transient Event Callout Banner */
+.banner-toast {
+  position: fixed;
+  top: calc(82px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%) scale(0.86);
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: rgba(14, 48, 38, 0.94);
+  color: #fff2a8;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 0.95, 0.3, 1.2);
+}
+
+.banner-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Floating Animated Drag/Tap Tutorial Hint (Disappears on First Move!) */
+.tut-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 11;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(180deg, rgba(19, 68, 55, 0.94), rgba(9, 36, 29, 0.96));
+  color: #fff6cf;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  animation: floatBounce 1.4s ease-in-out infinite;
+  transition: opacity 0.25s ease;
+}
+
+.tut-hint.hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes floatBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Bottom-Center Circular Sparkler Power-Up Timer Ring (Matches Benchmark Chili Gauge!) */
+.power-widget {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) scale(0.8);
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.power-widget.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.power-ring {
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+}
+
+.power-bg {
+  fill: rgba(12, 34, 30, 0.88);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 4;
+}
+
+.power-arc {
+  fill: none;
+  stroke: #5cf2ff;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 132;
+  stroke-dashoffset: 0;
+}
+
+.power-ico {
+  position: relative;
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Supercell-Grade Gold-Trimmed Result Modal with Peeking 2D Cartoon Corgi Mascot! */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 22, 18, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.result-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 295px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(16px) scale(0.92);
+  transition: transform 0.28s cubic-bezier(0.2, 0.95, 0.3, 1.15);
+}
+
+.modal-overlay.visible .result-wrap {
+  transform: translateY(0) scale(1);
+}
+
+.mascot-top {
+  width: 124px;
+  height: 98px;
+  margin-bottom: -24px;
+  z-index: 2;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+}
+
+.result-card {
+  width: 100%;
+  padding: 34px 20px 26px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #135445 0%, #0a342a 100%);
+  border: 3.5px solid var(--gold);
+  box-shadow: 0 0 0 3px #3b1c0c, 0 18px 40px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #ffe264;
+  -webkit-text-stroke: 1.5px #4a140c;
+  text-shadow: 0 4px 0 #4a140c;
+  margin-bottom: 10px;
+}
+
+.modal-title.win {
+  color: #fff282;
+}
+
+.modal-score-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fffaf0;
+  text-shadow: 0 3px 0 #07221b;
+  margin-bottom: 4px;
+}
+
+.modal-star {
+  color: var(--gold);
+}
+
+.modal-best {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.modal-combo {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--cream);
+  opacity: 0.92;
+}
+
+/* Big Glossy Red Circular Replay Button with White Crescent Specular Highlight! */
+.replay-btn {
+  margin-top: -22px;
+  z-index: 3;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: linear-gradient(180deg, #ff5464 0%, #c9182c 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px #42140c, 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 6px 8px rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease;
+}
+
+.replay-btn:active {
+  transform: scale(0.90);
+}
+
+.replay-btn svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 375px), (max-height: 690px) {
+  .hud-top {
+    padding: 7px 10px 0;
+  }
+  .goal-badge {
+    padding: 4px 12px;
+    font-size: 13.5px;
+  }
+  .score-row {
+    font-size: 11px;
+  }
+  .tut-hint {
+    font-size: 10.5px;
+    padding: 6px 12px;
+  }
+}
